@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sangeetha Agencies - Crackers Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+    body { font-family: 'Poppins', sans-serif; }
+
+    /* Flash Bar */
+    .flash-bar {
+      background-color: #c8102e;
+      color: #fff;
+      font-size: 14px;
+      padding: 5px 0;
+    }
+
+    /* Navbar */
+    .navbar { background: #fff; padding: 0.8rem 1rem; }
+    .logo-img { height: 40px; width: auto; }
+    .brand-text { font-size: 1.2rem; font-weight: 700; color: #c8102e; }
+    .nav-link { font-weight: 500; margin: 0 8px; }
+    .nav-link:hover { color: #c8102e !important; }
+
+    /* Hero */
+    .hero { position: relative; height: 90vh; overflow: hidden; }
+    .hero-img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: #fff; text-align: center;
+      background: rgba(0,0,0,0.4);
+    }
+    .hero-overlay h1 { font-size: 2.5rem; font-weight: 800; }
+    .hero-overlay p { font-size: 1.2rem; margin-top: 10px; }
+    .hero-overlay .btn { font-size: 1.1rem; padding: 12px 28px; border-radius: 5px; }
+    @media (max-width: 768px) {
+      .hero { height: 50vh; }
+      .hero-overlay h1 { font-size: 1.6rem; }
+      .hero-overlay p { font-size: 1rem; }
+      .hero-overlay .btn { font-size: 1rem; padding: 10px 20px; }
+    }
+
+    /* Products */
+    .product-card { font-size: 0.85rem; }
+    .product-img { width: 120px; height: 120px; object-fit: cover; border-radius: 6px; }
+    .product-img-sm { width: 70px; height: 70px; object-fit: cover; border-radius: 6px; }
+    .qty-btn { width: 28px; height: 28px; font-size: 0.75rem; padding: 0; }
+    .qty-input { width: 45px; font-size: 0.8rem; padding: 2px; text-align: center; }
+    .discount-badge { position: absolute; top: 5px; left: 5px; font-size: 0.65rem; padding: 2px 5px; }
+
+    /* Mobile product row */
+    @media (max-width: 768px) {
+      .mobile-product {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        background: #fff;
+      }
+      .mobile-product .left { flex: 0 0 80px; }
+      .mobile-product .middle { flex: 1; padding: 0 10px; }
+      .mobile-product .right { flex: 0 0 70px; text-align: center; }
+    }
+  </style>
+</head>
+<body id="home">
+
+<!-- 🔥 Flash News -->
+<div class="flash-bar text-center">
+    <marquee>🎆 Mega Sale: Flat 50% OFF on All Crackers – Celebrate Diwali with Joy! 🎇</marquee>
+</div>
+
+<!-- 🚀 Navbar -->
+<nav class="navbar navbar-expand-lg shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#home">
+            <img src="uploads/images/logo.jpg" alt="Logo" class="logo-img me-2">
+            <span class="brand-text">Sangeetha Agencies</span>
+        </a>
+        <a href="cart.html" class="btn btn-danger position-relative d-lg-none ms-auto me-2">
+            <i class="fa fa-shopping-cart"></i>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categories</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#kids">Kids Crackers</a></li>
+                        <li><a class="dropdown-item" href="#day">Day Crackers</a></li>
+                        <li><a class="dropdown-item" href="#night">Night Crackers</a></li>
+                        <li><a class="dropdown-item" href="#gift">Gift Boxes</a></li>
+                    </ul>
+                </li>
+
+                <!-- 🔹 NEW Manufacturer Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">By Manufacturer</a>
+                    <ul class="dropdown-menu" id="manufacturerList"></ul>
+                </li>
+
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="#store"><i class="fa-solid fa-location-dot text-danger"></i> Store</a></li>
+            </ul>
+            <a href="cart.html" class="btn btn-danger position-relative d-none d-lg-inline-block ms-2">
+                <i class="fa fa-shopping-cart"></i>
+            </a>
+        </div>
+    </div>
+</nav>
+
+
+<!-- 🎇 Hero -->
+<section class="hero">
+    <img src="uploads/images/bg2.jpg" alt="Festival Banner" class="hero-img">
+    <div class="hero-overlay text-center">
+        <div class="container">
+            <h1>Celebrate with <span class="text-danger">50% OFF</span></h1>
+            <p>Safe • Bright • Affordable Crackers for Your Festive Joy</p>
+            <a href="#categories" class="btn btn-danger fw-bold mt-3">Shop Now</a>
+        </div>
+    </div>
+</section>
+
+<!-- 🎁 Sections -->
+<section id="gift" class="py-4">
+    <div class="container">
+        <h2 class="text-center text-danger fw-bold mb-4">🎁 Gift Boxes</h2>
+        <div id="giftProducts" class="row g-3"></div>
+    </div>
+</section>
+<section id="kids" class="py-4 bg-light">
+    <div class="container">
+        <h2 class="text-center text-danger fw-bold mb-4">👶 Kids Crackers</h2>
+        <div id="kidsProducts" class="row g-3"></div>
+    </div>
+</section>
+<section id="day" class="py-4">
+    <div class="container">
+        <h2 class="text-center text-danger fw-bold mb-4">🌞 Day Crackers</h2>
+        <div id="dayProducts" class="row g-3"></div>
+    </div>
+</section>
+<section id="night" class="py-4 bg-light">
+    <div class="container">
+        <h2 class="text-center text-danger fw-bold mb-4">🌙 Night Crackers</h2>
+        <div id="nightProducts" class="row g-3"></div>
+    </div>
+</section>
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  async function loadProducts() {
+    const res = await fetch("/api/products"); // change to http://localhost:8080/api/products if separate frontend
+    if (res.ok) {
+      const products = await res.json();
+      products.forEach(p => renderProduct(p));
+    } else {
+      console.error("Error fetching products");
+    }
+  }
+
+  function renderProduct(p) {
+    // Desktop card
+    const desktopCard = `
+      <div class="col-12 col-md-6 col-lg-3 d-none d-md-block">
+        <div class="card shadow-sm p-2 h-100 d-flex flex-column align-items-center product-card">
+          <div class="position-relative">
+            <img src="${p.imageUrl}" class="product-img" alt="${p.name}">
+            <div class="badge bg-danger discount-badge">-${p.discountPercent}%</div>
+          </div>
+          <div class="text-center mt-2">
+            <h6 class="fw-bold">${p.name}</h6>
+            <small class="text-muted"><s id="mrp-${p.id}">₹${p.retailPrice}</s></small><br>
+            <span class="fw-bold text-danger fs-6">₹<span id="price-${p.id}">${(p.retailPrice * (1 - p.discountPercent/100)).toFixed(2)}</span></span><br>
+            <small class="text-success" id="save-${p.id}">You save ₹${(p.retailPrice - (p.retailPrice * (1 - p.discountPercent/100))).toFixed(0)}</small>
+          </div>
+          <div class="d-flex align-items-center mt-2">
+            <button class="btn btn-sm btn-outline-secondary qty-btn" onclick="changeQty(${p.id}, -1, ${p.retailPrice}, ${p.wholesalePrice}, ${p.wholesaleMinQty}, ${p.discountPercent})">-</button>
+            <input type="number" id="qty-${p.id}" value="1" min="1" class="form-control form-control-sm mx-1 qty-input" onchange="manualQty(${p.id}, ${p.retailPrice}, ${p.wholesalePrice}, ${p.wholesaleMinQty}, ${p.discountPercent})">
+            <button class="btn btn-sm btn-outline-secondary qty-btn" onclick="changeQty(${p.id}, 1, ${p.retailPrice}, ${p.wholesalePrice}, ${p.wholesaleMinQty}, ${p.discountPercent})">+</button>
+          </div>
+          <button class="btn btn-sm btn-danger mt-2" onclick="addToCart(${p.id}, '${p.name}', ${p.retailPrice}, ${p.wholesalePrice}, ${p.wholesaleMinQty}, ${p.discountPercent}, '${p.imageUrl}')">
+            <i class="fa fa-cart-plus"></i> Add
+          </button>
+        </div>
+      </div>`;
+
+    // Mobile card
+    const mobileCard = `
+      <div class="col-12 d-md-none">
+        <div class="mobile-product shadow-sm mb-2">
+          <div class="left">
+            <img src="${p.imageUrl}" class="product-img-sm" alt="${p.name}">
+          </div>
+          <div class="middle">
+            <h6 class="fw-bold mb-1">${p.name}</h6>
+            <small class="text-muted"><s id="mrp-sm-${p.id}">₹${p.retailPrice}</s></small><br>
+            <span class="fw-bold text-danger">₹<span id="price-sm-${p.id}">${(p.retailPrice * (1 - p.discountPercent/100)).toFixed(2)}</span></span><br>
+            <small class="text-success" id="save-sm-${p.id}">Save ₹${(p.retailPrice - (p.retailPrice * (1 - p.discountPercent/100))).toFixed(0)}</small>
+          </div>
+          <div class="right">
+            <div class="d-flex align-items-center mb-1">
+              <button class="btn btn-sm btn-outline-secondary qty-btn" onclick="changeQty(${p.id}, -1, ${p.retailPrice}, ${p.wholesalePrice}, ${p.wholesaleMinQty}, ${p.discountPercent}, true)">-</button>
+              <input type="number" id="qty-sm-${p.id}" value="1" min="1" class="form-control form-control-sm qty-input" onchange="manualQty(${p.id}, ${p.retailPrice}, ${p.wholesalePrice}, ${p.wholesaleMinQty}, ${p.discountPercent}, true)">
+              <button class="btn btn-sm btn-outline-secondary qty-btn" onclick="changeQty(${p.id}, 1, ${p.retailPrice}, ${p.wholesalePrice}, ${p.wholesaleMinQty}, ${p.discountPercent}, true)">+</button>
+            </div>
+            <button class="btn btn-sm btn-danger mt-1" onclick="addToCart(${p.id}, '${p.name}', ${p.retailPrice}, ${p.wholesalePrice}, ${p.wholesaleMinQty}, ${p.discountPercent}, '${p.imageUrl}', true)">
+              <i class="fa fa-cart-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>`;
+
+    const cat = p.category.toLowerCase();
+    if (cat.includes("kids")) document.getElementById("kidsProducts").innerHTML += desktopCard + mobileCard;
+    else if (cat.includes("day")) document.getElementById("dayProducts").innerHTML += desktopCard + mobileCard;
+    else if (cat.includes("night")) document.getElementById("nightProducts").innerHTML += desktopCard + mobileCard;
+    else if (cat.includes("gift")) document.getElementById("giftProducts").innerHTML += desktopCard + mobileCard;
+  }
+
+  function updatePriceAndSave(id, qty, retail, wholesale, minQty, discount, isMobile = false) {
+    const priceEl = document.getElementById((isMobile ? "price-sm-" : "price-") + id);
+    const mrpEl = document.getElementById((isMobile ? "mrp-sm-" : "mrp-") + id);
+    const saveEl = document.getElementById((isMobile ? "save-sm-" : "save-") + id);
+
+    let basePrice = qty >= minQty ? wholesale : retail;
+    let discounted = (basePrice * (1 - discount / 100)).toFixed(2);
+
+    priceEl.textContent = discounted;
+    mrpEl.textContent = "₹" + basePrice;
+    saveEl.textContent = "You save ₹" + (basePrice - discounted).toFixed(0);
+  }
+
+  function changeQty(id, delta, retail, wholesale, minQty, discount, isMobile = false) {
+    const qtyInput = document.getElementById((isMobile ? "qty-sm-" : "qty-") + id);
+    let qty = parseInt(qtyInput.value) + delta;
+    if (qty < 1) qty = 1;
+    qtyInput.value = qty;
+    updatePriceAndSave(id, qty, retail, wholesale, minQty, discount, isMobile);
+  }
+
+  function manualQty(id, retail, wholesale, minQty, discount, isMobile = false) {
+    const qtyInput = document.getElementById((isMobile ? "qty-sm-" : "qty-") + id);
+    let qty = parseInt(qtyInput.value);
+    if (isNaN(qty) || qty < 1) qty = 1;
+    qtyInput.value = qty;
+    updatePriceAndSave(id, qty, retail, wholesale, minQty, discount, isMobile);
+  }
+
+  function addToCart(id, name, retail, wholesale, minQty, discount, imageUrl, isMobile = false) {
+    const qty = parseInt(document.getElementById((isMobile ? "qty-sm-" : "qty-") + id).value);
+
+    // base price logic
+    let basePrice = qty >= minQty ? wholesale : retail;
+    let finalPrice = (basePrice * (1 - discount / 100)).toFixed(2);
+
+    const item = cart.find(i => i.id === id);
+    if (item) {
+      item.quantity += qty;
+      item.unitPrice = finalPrice; // update if threshold changes
+    } else {
+      cart.push({
+        id,
+        name,
+        retail,
+        wholesale,
+        minQty,
+        discount,
+        imageUrl,
+        quantity: qty,
+        unitPrice: finalPrice
+      });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Added to cart! (" + qty + " x ₹" + finalPrice + ")");
+  }
+
+  // Load manufacturers into dropdown
+async function loadManufacturers() {
+  const res = await fetch("/api/products/manufacturers");
+  if (res.ok) {
+    const manufacturers = await res.json();
+    const manuList = document.getElementById("manufacturerList");
+    manuList.innerHTML = "";
+    manufacturers.forEach(m => {
+  manuList.innerHTML += `
+    <li><a class="dropdown-item" href="#" onclick="loadByManufacturer('${m}')">${m}</a></li>
+  `;
+});
+  }
+}
+
+async function loadByManufacturer(manufacturer) {
+  const res = await fetch(`/api/products/byManufacturer?manufacturer=${encodeURIComponent(manufacturer)}`);
+  if (res.ok) {
+    const products = await res.json();
+
+    // clear existing product sections
+    document.getElementById("kidsProducts").innerHTML = "";
+    document.getElementById("dayProducts").innerHTML = "";
+    document.getElementById("nightProducts").innerHTML = "";
+    document.getElementById("giftProducts").innerHTML = "";
+
+    // render all products from this manufacturer
+    products.forEach(p => renderProduct(p));
+  }
+}
+
+
+  // Run both loaders on page load
+window.onload = () => {
+  loadProducts();
+  loadManufacturers();
+};
+
+</script>
+
+
+<!-- 🔻 Footer -->
+<footer class="footer bg-danger text-white pt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4 text-center text-md-start">
+                <a href="#home" class="d-flex align-items-center mb-3 text-white text-decoration-none">
+                    <img src="uploads/images/logo.jpg" alt="Logo" class="me-2" style="height:50px; width:auto;">
+                    <span class="fw-bold fs-5">Sangeetha Agencies</span>
+                </a>
+                <p>Celebrate festivals with safe, bright & affordable crackers.</p>
+            </div>
+            <div class="col-md-4 mb-4 text-center">
+                <h6 class="fw-bold mb-3">📍 Contact Info</h6>
+                <p><i class="fa-solid fa-location-dot me-2"></i>123 Main Road, Salem, TN</p>
+                <p><i class="fa-solid fa-phone me-2"></i>+91 98765 43210</p>
+                <p><i class="fa-solid fa-envelope me-2"></i>info@sangeethaagencies.com</p>
+            </div>
+            <div class="col-md-4 mb-4 text-center text-md-end">
+                <h6 class="fw-bold mb-3">🌐 Connect With Us</h6>
+                <a href="https://instagram.com" target="_blank" class="btn btn-light btn-sm rounded-circle me-2">
+                    <i class="fa-brands fa-instagram text-danger"></i>
+                </a>
+                <a href="https://facebook.com" target="_blank" class="btn btn-light btn-sm rounded-circle me-2">
+                    <i class="fa-brands fa-facebook-f text-danger"></i>
+                </a>
+                <a href="https://wa.me/919876543210" target="_blank" class="btn btn-light btn-sm rounded-circle">
+                    <i class="fa-brands fa-whatsapp text-danger"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom text-center py-3 mt-3 bg-dark text-white">
+        <p class="mb-0">&copy; 2025 Sangeetha Agencies | All Rights Reserved</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

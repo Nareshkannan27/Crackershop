@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - Sangeetha Agencies</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .navbar { background: #fff; padding: 0.8rem 1rem; }
+        .logo-img { height: 40px; width: auto; }
+        .brand-text { font-size: 1.2rem; font-weight: 700; color: #c8102e; }
+        .nav-link:hover { color: #c8102e !important; }
+        .checkout-box { background: #fff; border-radius: 6px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .checkout-box h4 { font-weight: 600; margin-bottom: 15px; color: #c8102e; }
+        .form-control { margin-bottom: 12px; }
+        .error-text { color: red; font-size: 0.8rem; margin-top: -8px; margin-bottom: 8px; display: none; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; font-size: 0.9rem; }
+        th { background: #f2f2f2; }
+        .footer { background: #c8102e; color: #fff; }
+        .footer-bottom { background: #222; }
+    </style>
+</head>
+<body>
+
+<div class="flash-bar text-center bg-danger text-white py-1">
+    <marquee>🎆 Mega Sale: Flat 50% OFF on All Crackers – Celebrate Diwali with Joy! 🎇</marquee>
+</div>
+
+<nav class="navbar navbar-expand-lg shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <img src="uploads/images/logo.jpg" alt="Logo" class="logo-img me-2">
+            <span class="brand-text">Sangeetha Agencies</span>
+        </a>
+        <a href="cart.html" class="btn btn-danger d-lg-none ms-auto me-2">
+            <i class="fa fa-shopping-cart"></i>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#kids">Kids Crackers</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#day">Day Crackers</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#night">Night Crackers</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#gift">Gift Boxes</a></li>
+            </ul>
+            <a href="cart.html" class="btn btn-danger d-none d-lg-inline-block ms-2">
+                <i class="fa fa-shopping-cart"></i>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<section class="py-5">
+    <div class="container">
+        <h2 class="fw-bold text-danger mb-4">🧾 Checkout</h2>
+        <div class="row">
+            <!-- Customer Info -->
+            <div class="col-lg-7">
+                <div class="checkout-box">
+                    <h4>Customer Information</h4>
+                    <form id="orderForm">
+                        <input type="text" id="name" class="form-control" placeholder="Full Name" required>
+                        <input type="text" id="phone" class="form-control" placeholder="WhatsApp Number" required>
+                        <div id="phoneError" class="error-text">⚠️ Phone number must be exactly 10 digits</div>
+                        <input type="email" id="email" class="form-control" placeholder="Email">
+                        <textarea id="address" class="form-control" placeholder="Delivery Address"></textarea>
+                        <button type="submit" class="btn btn-danger w-100 mt-2">Place Order</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-5 mt-4 mt-lg-0">
+                <div class="checkout-box">
+                    <h4>Order Summary</h4>
+                    <table>
+                        <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+                        <tbody id="invoiceBody"></tbody>
+                    </table>
+                    <h5 class="mt-3 text-end fw-bold">Final Price: <span id="final"></span></h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer text-white pt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4 text-center text-md-start">
+                <a href="index.html" class="d-flex align-items-center justify-content-center justify-content-md-start mb-3 text-white text-decoration-none">
+                    <img src="uploads/images/logo.jpg" alt="Logo" class="me-2" style="height:50px; width:auto;">
+                    <span class="fw-bold fs-5">Sangeetha Agencies</span>
+                </a>
+                <p>Celebrate festivals with safe, bright & affordable crackers.</p>
+            </div>
+            <div class="col-md-4 mb-4 text-center">
+                <h6 class="fw-bold mb-3">📍 Contact Info</h6>
+                <p><i class="fa-solid fa-location-dot me-2"></i>123 Main Road, Salem, TN</p>
+                <p><i class="fa-solid fa-phone me-2"></i>+91 98765 43210</p>
+                <p><i class="fa-solid fa-envelope me-2"></i>info@sangeethaagencies.com</p>
+            </div>
+            <div class="col-md-4 mb-4 text-center text-md-end">
+                <h6 class="fw-bold mb-3">🌐 Connect With Us</h6>
+                <a href="https://instagram.com" target="_blank" class="btn btn-light btn-sm rounded-circle me-2"><i class="fa-brands fa-instagram text-danger"></i></a>
+                <a href="https://facebook.com" target="_blank" class="btn btn-light btn-sm rounded-circle me-2"><i class="fa-brands fa-facebook-f text-danger"></i></a>
+                <a href="https://wa.me/919876543210" target="_blank" class="btn btn-light btn-sm rounded-circle"><i class="fa-brands fa-whatsapp text-danger"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom text-center py-3 mt-3 bg-dark text-white">
+        <p>&copy; 2025 Sangeetha Agencies | All Rights Reserved | Handled by <strong>Your Company Name</strong></p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const phoneInput = document.getElementById("phone");
+    const phoneError = document.getElementById("phoneError");
+
+    // 🔹 Show preview from cart (not saved yet)
+    function renderPreviewInvoice() {
+      const tbody = document.getElementById("invoiceBody");
+      let total = 0;
+      tbody.innerHTML = "";
+      cart.forEach(item => {
+        const base = (item.quantity >= item.minQty) ? item.wholesale : item.retail;
+        const discounted = base * (1 - item.discount / 100);
+        const rowTotal = discounted * item.quantity;
+        total += rowTotal;
+
+        tbody.innerHTML += `
+          <tr>
+            <td>${item.name}</td>
+            <td>${item.quantity}</td>
+            <td>₹${base.toFixed(2)}</td>
+            <td>₹${rowTotal.toFixed(2)}</td>
+          </tr>`;
+      });
+      document.getElementById("final").innerText = "₹" + total.toFixed(2);
+    }
+
+    // phone validation
+    phoneInput.addEventListener("input", () => {
+      let val = phoneInput.value.replace(/\D/g, "");
+      phoneInput.value = val.slice(0, 10);
+      phoneError.style.display = val.length !== 10 ? "block" : "none";
+    });
+
+    // submit order
+    document.getElementById("orderForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      if (phoneInput.value.length !== 10) {
+        phoneError.style.display = "block";
+        return;
+      }
+
+      // build order payload (only IDs + qty)
+      const orderPayload = {
+        customerName: document.getElementById("name").value,
+        phone: phoneInput.value,
+        email: document.getElementById("email").value,
+        address: document.getElementById("address").value,
+        items: cart.map(c => ({
+          productId: c.id,
+          productName: c.name,
+          quantity: c.quantity
+        }))
+      };
+
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(orderPayload)
+      });
+
+      if (res.ok) {
+        const savedOrder = await res.json();
+        localStorage.removeItem("cart");
+        renderConfirmedInvoice(savedOrder);
+        // redirect if needed
+        window.location.href = "thankyou.html?total=" + savedOrder.totalPrice.toFixed(2);
+      } else {
+        alert("❌ Order failed. Please try again!");
+      }
+    });
+
+    // 🔹 Replace preview with backend-confirmed invoice
+    function renderConfirmedInvoice(order) {
+      const tbody = document.getElementById("invoiceBody");
+      tbody.innerHTML = "";
+
+      order.items.forEach(i => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${i.productName}</td>
+            <td>${i.quantity}</td>
+            <td>₹${i.productPrice.toFixed(2)}</td>
+            <td>₹${i.price.toFixed(2)}</td>
+          </tr>`;
+      });
+
+      document.getElementById("final").innerText = "₹" + order.totalPrice.toFixed(2);
+    }
+
+    // initial preview
+    renderPreviewInvoice();
+</script>
+</body>
+</html>

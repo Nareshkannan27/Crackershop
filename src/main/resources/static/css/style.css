@@ -1,0 +1,42 @@
+/* Flash News Bar */
+.flash-bar {
+  background-color: #c8102e; /* festive red */
+  color: #fff;
+  font-size: 14px;
+  padding: 4px 0;
+  white-space: nowrap;
+}
+
+/* Navbar Brand */
+.logo-img {
+  height: 45px;       /* keep logo compact */
+  max-width: 50px;
+  width: auto;        /* auto width */
+  object-fit: contain;
+}
+.brand-text {
+  font-size: 1.25rem; /* ~20px */
+  font-weight: 600;
+  color: #c8102e;
+  line-height: 1.2;
+}
+
+/* Navbar Links */
+.nav-link {
+  color: #333 !important;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.9rem;
+}
+.nav-link:hover {
+  color: #c8102e !important;
+}
+
+/* Cart Icon + Badge */
+.navbar .fa-shopping-cart {
+  font-size: 1.3rem;
+}
+#cartCount {
+  font-size: 0.7rem;
+  padding: 3px 6px;
+}
